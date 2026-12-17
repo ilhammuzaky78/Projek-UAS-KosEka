@@ -1,0 +1,1401 @@
+/* ============================================================
+   KosEka - Tema Dashboard Penyewa (tenant)
+   Disamakan persis dengan tema Natal halaman login (Fayy UAS PBP):
+   Hijau #004000, Merah #FF0000, Putih/Cream #F5F5DC.
+   Semua aturan di-scope ke body.tenant-theme agar halaman
+   admin, pemilik, dan publik tidak terpengaruh.
+   ============================================================ */
+
+body.tenant-theme {
+  --xmas-green: #004000;
+  --xmas-green-dark: #003100;
+  --xmas-red: #FF0000;
+  --xmas-cream: #F5F5DC;
+  --xmas-cream-80: rgba(245, 245, 220, 0.80);
+  --xmas-cream-78: rgba(245, 245, 220, 0.78);
+  --xmas-cream-55: rgba(245, 245, 220, 0.55);
+  --xmas-cream-45: rgba(245, 245, 220, 0.45);
+  --xmas-cream-25: rgba(245, 245, 220, 0.25);
+  --xmas-cream-15: rgba(245, 245, 220, 0.15);
+  --xmas-surface: rgba(0, 0, 0, 0.28);
+  --xmas-surface-focus: rgba(0, 0, 0, 0.38);
+  --xmas-surface-soft: rgba(0, 0, 0, 0.20);
+
+  /* Alias variabel lama agar kompatibel jika ada referensi */
+  --tn-line: rgba(245, 245, 220, 0.30);
+  --tn-line-strong: rgba(245, 245, 220, 0.45);
+
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--xmas-green);
+  color: var(--xmas-cream);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.95rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.tenant-theme h1,
+body.tenant-theme h2,
+body.tenant-theme h3,
+body.tenant-theme h4,
+body.tenant-theme h5,
+body.tenant-theme h6 {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--xmas-cream);
+  font-weight: 700;
+}
+
+/* ---------- Shell Split Layout (Panel Kiri Cream + Wave + Panel Kanan Hijau) ---------- */
+body.tenant-theme .tn-shell {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+  background-color: var(--xmas-green);
+}
+
+/* ---------- Sidebar Kiri (identik dengan .xmas-login-left) ---------- */
+body.tenant-theme .tn-sidebar {
+  position: sticky;
+  top: 0;
+  flex: 0 0 300px;
+  width: 300px;
+  height: 100vh;
+  background-color: var(--xmas-cream);
+  color: var(--xmas-green);
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+}
+
+body.tenant-theme .tn-sidebar-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding: 1.5rem 4.15rem 1.25rem 1.4rem;
+}
+
+body.tenant-theme .tn-sidebar-inner::-webkit-scrollbar { width: 5px; }
+body.tenant-theme .tn-sidebar-inner::-webkit-scrollbar-thumb {
+  background: rgba(0, 64, 0, 0.25);
+  border-radius: 999px;
+}
+
+/* Wave divider identik dengan .xmas-wave-divider di login.php */
+body.tenant-theme .xmas-wave-divider {
+  position: absolute;
+  top: 0;
+  right: -1px;
+  height: 100%;
+  width: 68px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.tenant-theme .tn-sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+body.tenant-theme .xmas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--xmas-green);
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+}
+
+body.tenant-theme .xmas-brand i {
+  color: var(--xmas-red);
+  font-size: 1.65rem;
+}
+
+body.tenant-theme .xmas-brand:hover {
+  color: var(--xmas-green);
+}
+
+body.tenant-theme .tn-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(0, 64, 0, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--xmas-green);
+}
+
+body.tenant-theme .tn-nav-label {
+  margin: 0 0.55rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(0, 64, 0, 0.65);
+}
+
+body.tenant-theme .tn-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.tenant-theme .tn-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  color: var(--xmas-green);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: 0.2s;
+}
+
+body.tenant-theme .tn-nav a i {
+  font-size: 1rem;
+  color: var(--xmas-green);
+  transition: 0.2s;
+}
+
+body.tenant-theme .tn-nav a:hover {
+  background-color: rgba(0, 64, 0, 0.10);
+  color: var(--xmas-green);
+}
+
+body.tenant-theme .tn-nav a:hover i {
+  color: var(--xmas-red);
+}
+
+body.tenant-theme .tn-nav a.active {
+  background-color: var(--xmas-green);
+  color: var(--xmas-cream);
+  border-color: var(--xmas-green);
+  box-shadow: 0 4px 12px rgba(0, 64, 0, 0.22);
+}
+
+body.tenant-theme .tn-nav a.active i {
+  color: var(--xmas-red);
+}
+
+body.tenant-theme .tn-nav a .badge {
+  margin-left: auto;
+}
+
+body.tenant-theme .tn-nav a.tn-nav-logout {
+  color: var(--xmas-red);
+}
+
+body.tenant-theme .tn-nav a.tn-nav-logout i {
+  color: var(--xmas-red);
+}
+
+body.tenant-theme .tn-nav a.tn-nav-logout:hover {
+  background-color: var(--xmas-red);
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-nav a.tn-nav-logout:hover i {
+  color: var(--xmas-cream);
+}
+
+/* Footer sidebar dengan ilustrasi pohon Natal & kereta Santa seperti login.php */
+body.tenant-theme .tn-sidebar-foot {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 64, 0, 0.18);
+  text-align: center;
+}
+
+body.tenant-theme .tn-xmas-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+body.tenant-theme .tn-xmas-tree {
+  max-width: 118px;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+body.tenant-theme .tn-xmas-sleigh {
+  max-width: 135px;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+body.tenant-theme .tn-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--xmas-green);
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+body.tenant-theme .tn-help:hover {
+  background-color: rgba(0, 64, 0, 0.10);
+  color: var(--xmas-red);
+}
+
+body.tenant-theme .xmas-copyright {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--xmas-green);
+  opacity: 0.75;
+}
+
+/* ---------- Panel Kanan (identik dengan .xmas-login-right) ---------- */
+body.tenant-theme .tn-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 100vh;
+  background-color: var(--xmas-green);
+  color: var(--xmas-cream);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Topbar menyatu dengan panel hijau kanan */
+body.tenant-theme .tn-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 64px;
+  padding: 0 2rem;
+  background-color: rgba(0, 64, 0, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--xmas-cream-25);
+}
+
+body.tenant-theme .tn-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--xmas-cream-45);
+  border-radius: 999px;
+  background: var(--xmas-surface);
+  color: var(--xmas-cream);
+  line-height: 1;
+}
+
+body.tenant-theme .tn-brand-mobile {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--xmas-cream);
+  text-decoration: none;
+}
+
+body.tenant-theme .tn-brand-mobile i {
+  color: var(--xmas-red);
+  font-size: 1.45rem;
+}
+
+body.tenant-theme .tn-topbar-badge {
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--xmas-surface);
+  border: 1.5px solid var(--xmas-cream-45);
+  color: var(--xmas-cream);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+body.tenant-theme .tn-topbar-badge i {
+  color: var(--xmas-red);
+}
+
+body.tenant-theme .tn-user {
+  align-items: center;
+  gap: 0.55rem;
+}
+
+body.tenant-theme .tn-user-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-user-role {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--xmas-cream);
+  background-color: var(--xmas-red);
+  border: 1.5px solid var(--xmas-cream);
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+}
+
+body.tenant-theme .tn-avatar img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--xmas-cream);
+  border: 2px solid var(--xmas-cream);
+}
+
+body.tenant-theme .tn-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--xmas-cream-45);
+  border-radius: 999px;
+  background-color: var(--xmas-surface);
+  color: var(--xmas-cream);
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+body.tenant-theme .tn-logout:hover {
+  background-color: var(--xmas-red);
+  border-color: var(--xmas-cream);
+  color: var(--xmas-cream);
+}
+
+/* Area konten utama + Santa menggantung persis login.php */
+body.tenant-theme .tn-main {
+  flex: 1 1 auto;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 2.25rem 3rem;
+  background-color: var(--xmas-green);
+}
+
+body.tenant-theme .xmas-santa-hang {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  width: 195px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  opacity: 0.92;
+  transform-origin: top center;
+  animation: xmasSantaSway 4s ease-in-out infinite alternate;
+}
+
+@keyframes xmasSantaSway {
+  0% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(2.5deg); }
+}
+
+body.tenant-theme .tn-main-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+body.tenant-theme .tn-overlay {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  body.tenant-theme .tn-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1060;
+    width: 278px;
+    max-width: 85vw;
+    height: 100vh;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  }
+  body.tenant-theme .tn-sidebar-inner {
+    padding: 1.25rem 1.25rem 1.25rem;
+  }
+  body.tenant-theme .xmas-wave-divider {
+    display: none;
+  }
+  body.tenant-theme.tn-nav-open .tn-sidebar {
+    transform: none;
+  }
+  body.tenant-theme .tn-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+  }
+  body.tenant-theme.tn-nav-open .tn-overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.tenant-theme .tn-topbar {
+    padding: 0 1rem;
+  }
+  body.tenant-theme .tn-main {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+  body.tenant-theme .xmas-santa-hang {
+    width: 115px;
+    right: 6px;
+    opacity: 0.72;
+  }
+}
+
+/* ---------- Titles & Text Colors ---------- */
+body.tenant-theme .tn-title {
+  font-weight: 700;
+  color: var(--xmas-cream);
+  font-size: 1.55rem;
+  margin-bottom: 0.75rem;
+}
+
+body.tenant-theme .tn-subtitle {
+  color: var(--xmas-cream-80);
+  font-size: 0.92rem;
+}
+
+body.tenant-theme hr {
+  border-color: var(--xmas-cream-25);
+  opacity: 1;
+}
+
+body.tenant-theme .tn-empty {
+  color: var(--xmas-cream-78) !important;
+}
+
+body.tenant-theme .text-muted { color: var(--xmas-cream-78) !important; }
+body.tenant-theme .text-secondary { color: var(--xmas-cream-80) !important; }
+body.tenant-theme .text-success { color: var(--xmas-cream) !important; }
+body.tenant-theme .text-primary { color: var(--xmas-cream) !important; }
+body.tenant-theme .text-info { color: var(--xmas-cream) !important; }
+body.tenant-theme .text-warning { color: #ffe082 !important; }
+body.tenant-theme .text-danger { color: #ff6b6b !important; }
+
+body.tenant-theme .tn-main h6 > i,
+body.tenant-theme .tn-main .tn-title > i {
+  color: var(--xmas-red) !important;
+}
+
+/* ---------- Links (sama dengan .xmas-login-links) ---------- */
+body.tenant-theme .tn-main a:not(.btn):not(.nav-link):not(.list-group-item) {
+  color: var(--xmas-cream);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+body.tenant-theme .tn-main a:not(.btn):not(.nav-link):not(.list-group-item):hover {
+  color: var(--xmas-red);
+}
+
+/* ---------- Cards ---------- */
+body.tenant-theme .tn-card {
+  background-color: var(--xmas-surface);
+  color: var(--xmas-cream);
+  border: 1.5px solid var(--xmas-cream-45) !important;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(4px);
+}
+
+body.tenant-theme .tn-card .card-body {
+  padding: 1.35rem;
+}
+
+body.tenant-theme .tn-card .card-header,
+body.tenant-theme .tn-card .card-footer {
+  background-color: rgba(0, 0, 0, 0.20);
+  border-color: var(--xmas-cream-25);
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-card .card-header {
+  border-top-left-radius: calc(1.25rem - 1.5px);
+  border-top-right-radius: calc(1.25rem - 1.5px);
+}
+
+body.tenant-theme .tn-card .card-footer {
+  border-bottom-left-radius: calc(1.25rem - 1.5px);
+  border-bottom-right-radius: calc(1.25rem - 1.5px);
+}
+
+/* ---------- Stat cards ---------- */
+body.tenant-theme .tn-stat {
+  padding: 1.15rem 1.25rem;
+  background-color: var(--xmas-surface);
+  border: 1.5px solid var(--xmas-cream-45);
+  border-top: 3px solid var(--xmas-red);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.20);
+}
+
+body.tenant-theme .tn-stat > .d-flex { width: 100%; gap: 1rem; }
+body.tenant-theme .tn-stat h6 {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--xmas-cream-78);
+}
+
+body.tenant-theme .tn-stat h3 {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  background-color: var(--xmas-red);
+  border: 1.5px solid var(--xmas-cream);
+  color: var(--xmas-cream);
+}
+
+/* ---------- Buttons (identik dengan .btn-xmas-login) ---------- */
+body.tenant-theme .btn {
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.55rem 1.25rem;
+  transition: 0.2s;
+}
+
+body.tenant-theme .btn-sm {
+  padding: 0.36rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+body.tenant-theme .btn-success,
+body.tenant-theme .btn-primary {
+  background-color: var(--xmas-red);
+  color: var(--xmas-cream);
+  border: 2px solid var(--xmas-cream);
+}
+
+body.tenant-theme .btn-success:hover,
+body.tenant-theme .btn-primary:hover,
+body.tenant-theme .btn-success:focus,
+body.tenant-theme .btn-primary:focus,
+body.tenant-theme .btn-success:active,
+body.tenant-theme .btn-primary:active {
+  background-color: var(--xmas-cream) !important;
+  color: var(--xmas-green) !important;
+  border-color: var(--xmas-cream) !important;
+}
+
+body.tenant-theme .btn-warning {
+  background-color: var(--xmas-cream);
+  color: var(--xmas-green);
+  border: 2px solid var(--xmas-cream);
+}
+
+body.tenant-theme .btn-warning:hover,
+body.tenant-theme .btn-warning:focus {
+  background-color: var(--xmas-red);
+  color: var(--xmas-cream);
+  border-color: var(--xmas-cream);
+}
+
+body.tenant-theme .btn-outline-secondary,
+body.tenant-theme .btn-outline-primary {
+  background-color: var(--xmas-surface);
+  color: var(--xmas-cream);
+  border: 1.5px solid var(--xmas-cream-45);
+}
+
+body.tenant-theme .btn-outline-secondary:hover,
+body.tenant-theme .btn-outline-primary:hover {
+  background-color: var(--xmas-cream);
+  color: var(--xmas-green);
+  border-color: var(--xmas-cream);
+}
+
+body.tenant-theme .btn-outline-danger {
+  background-color: rgba(255, 0, 0, 0.18);
+  color: var(--xmas-cream);
+  border: 1.5px solid var(--xmas-red);
+}
+
+body.tenant-theme .btn-outline-danger:hover {
+  background-color: var(--xmas-red);
+  color: var(--xmas-cream);
+  border-color: var(--xmas-cream);
+}
+
+body.tenant-theme .btn-link {
+  color: var(--xmas-cream);
+  font-weight: 600;
+  text-decoration: underline;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+body.tenant-theme .btn-link:hover {
+  color: var(--xmas-red);
+}
+
+/* ---------- Badges ---------- */
+body.tenant-theme .badge {
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.4em 0.75em;
+}
+
+body.tenant-theme .badge.bg-success {
+  background-color: var(--xmas-cream) !important;
+  color: var(--xmas-green) !important;
+}
+
+body.tenant-theme .badge.bg-danger {
+  background-color: var(--xmas-red) !important;
+  color: var(--xmas-cream) !important;
+  border: 1px solid var(--xmas-cream);
+}
+
+body.tenant-theme .badge.bg-warning,
+body.tenant-theme .badge.bg-warning.text-dark {
+  background-color: var(--xmas-cream) !important;
+  color: var(--xmas-green) !important;
+  border: 1.5px solid var(--xmas-red);
+}
+
+body.tenant-theme .badge.bg-primary {
+  background-color: var(--xmas-green) !important;
+  color: var(--xmas-cream) !important;
+  border: 1.5px solid var(--xmas-cream);
+}
+
+body.tenant-theme .badge.bg-info,
+body.tenant-theme .badge.bg-info.text-dark {
+  background-color: rgba(245, 245, 220, 0.20) !important;
+  color: var(--xmas-cream) !important;
+  border: 1px solid var(--xmas-cream-45);
+}
+
+body.tenant-theme .badge.bg-secondary {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+  color: var(--xmas-cream) !important;
+  border: 1px solid var(--xmas-cream-45);
+}
+
+body.tenant-theme .badge.bg-dark {
+  background-color: #002200 !important;
+  color: var(--xmas-cream) !important;
+  border: 1px solid var(--xmas-cream-45);
+}
+
+/* ---------- Tables ---------- */
+body.tenant-theme .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #F5F5DC;
+  --bs-table-border-color: rgba(245, 245, 220, 0.18);
+  margin-bottom: 0;
+  color: var(--xmas-cream);
+  font-size: 0.88rem;
+}
+
+body.tenant-theme .table > :not(caption) > * > * {
+  padding: 0.8rem 0.85rem;
+  color: var(--xmas-cream);
+  border-bottom-color: rgba(245, 245, 220, 0.18);
+  background-color: transparent;
+}
+
+body.tenant-theme .table thead th {
+  background-color: rgba(0, 0, 0, 0.32) !important;
+  color: var(--xmas-cream);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid var(--xmas-cream-25) !important;
+  white-space: nowrap;
+}
+
+body.tenant-theme .table-hover > tbody > tr:hover > * {
+  --bs-table-bg-state: rgba(245, 245, 220, 0.09);
+  color: var(--xmas-cream);
+}
+
+/* ---------- Forms (identik dengan .xmas-login-right .form-control) ---------- */
+body.tenant-theme .form-label {
+  color: var(--xmas-cream);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+body.tenant-theme .form-control,
+body.tenant-theme .form-select {
+  background-color: var(--xmas-surface);
+  border: 1.5px solid var(--xmas-cream-45);
+  color: var(--xmas-cream);
+  border-radius: 999px;
+  padding: 0.62rem 1.15rem;
+  font-size: 0.9rem;
+}
+
+body.tenant-theme textarea.form-control {
+  border-radius: 1rem;
+  padding: 0.75rem 1.05rem;
+}
+
+body.tenant-theme .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23F5F5DC' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+body.tenant-theme .form-select option {
+  background-color: var(--xmas-green);
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) sepia(0.25) brightness(1.1);
+  cursor: pointer;
+}
+
+body.tenant-theme .form-control::placeholder {
+  color: var(--xmas-cream-55);
+}
+
+body.tenant-theme .form-control:focus,
+body.tenant-theme .form-select:focus {
+  background-color: var(--xmas-surface-focus);
+  border-color: var(--xmas-red);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .form-check-input {
+  background-color: var(--xmas-surface);
+  border-color: var(--xmas-cream-45);
+}
+
+body.tenant-theme .form-check-input:checked {
+  background-color: var(--xmas-red);
+  border-color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-roomopt {
+  display: block;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--xmas-cream-45);
+  border-radius: 1rem;
+  background-color: var(--xmas-surface);
+  color: var(--xmas-cream);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+body.tenant-theme .tn-roomopt:hover {
+  border-color: var(--xmas-cream);
+  background-color: var(--xmas-surface-focus);
+}
+
+body.tenant-theme .tn-roomopt:has(input:checked) {
+  border-color: var(--xmas-red);
+  background-color: rgba(255, 0, 0, 0.16);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.25);
+}
+
+/* Kotak upload bukti bayar & balasan pemilik */
+body.tenant-theme .tn-upload-box {
+  background-color: var(--xmas-surface);
+  border: 1.5px dashed var(--xmas-cream-45) !important;
+  border-radius: 1rem;
+  padding: 1rem 1.15rem;
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-reply-box {
+  background-color: var(--xmas-cream);
+  color: var(--xmas-green);
+  border-radius: 0.85rem;
+  padding: 0.65rem 0.85rem;
+}
+
+body.tenant-theme .tn-reply-box i {
+  color: var(--xmas-red);
+}
+
+/* ---------- Alerts ---------- */
+body.tenant-theme .alert {
+  border-radius: 1rem;
+  border: 1.5px solid var(--xmas-cream-45);
+  font-size: 0.88rem;
+}
+
+body.tenant-theme .alert-info {
+  background-color: var(--xmas-surface);
+  color: var(--xmas-cream);
+  border-color: var(--xmas-cream-45);
+}
+
+body.tenant-theme .alert-success {
+  background-color: rgba(245, 245, 220, 0.14);
+  color: var(--xmas-cream);
+  border-color: var(--xmas-cream);
+}
+
+body.tenant-theme .alert-warning {
+  background-color: var(--xmas-cream);
+  color: var(--xmas-green);
+  border-color: var(--xmas-cream);
+}
+
+body.tenant-theme .alert-danger {
+  background-color: rgba(255, 0, 0, 0.24);
+  color: var(--xmas-cream);
+  border-color: var(--xmas-red);
+}
+
+body.tenant-theme .alert:not(.alert-warning) .btn-close {
+  filter: invert(1);
+}
+
+body.tenant-theme .alert-warning a:not(.btn) {
+  color: var(--xmas-green);
+}
+
+/* ---------- Kos card (Favorites) ---------- */
+body.tenant-theme .tn-kos-card {
+  background-color: var(--xmas-cream);
+  color: var(--xmas-green);
+  border: 2px solid var(--xmas-cream) !important;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+body.tenant-theme .tn-kos-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--xmas-red) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+body.tenant-theme .tn-kos-card .tn-photo {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  background-color: rgba(0, 64, 0, 0.12);
+}
+
+body.tenant-theme .tn-kos-card .card-body {
+  padding: 1rem 1.1rem;
+  background-color: var(--xmas-cream);
+  color: var(--xmas-green);
+}
+
+body.tenant-theme .tn-kos-card .card-title a {
+  color: var(--xmas-green) !important;
+  text-decoration: none !important;
+  font-weight: 700;
+}
+
+body.tenant-theme .tn-kos-card .card-title a:hover {
+  color: var(--xmas-red) !important;
+}
+
+body.tenant-theme .tn-kos-card .text-muted {
+  color: rgba(0, 64, 0, 0.72) !important;
+}
+
+body.tenant-theme .tn-kos-card .price-tag {
+  color: var(--xmas-red);
+  font-weight: 800;
+}
+
+body.tenant-theme .price-tag {
+  color: var(--xmas-cream);
+  font-weight: 700;
+}
+
+body.tenant-theme .rating-stars {
+  color: var(--xmas-red);
+}
+
+/* ---------- Galeri Favorit (slider di Dashboard) ---------- */
+body.tenant-theme .tn-fav-gallery {
+  position: relative;
+  overflow: hidden;
+  padding: 1.65rem 1.65rem 1.85rem;
+  border: 1.5px solid var(--xmas-cream-45);
+  border-radius: 1.35rem;
+  background-color: var(--xmas-surface);
+  color: var(--xmas-cream);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+body.tenant-theme .tn-fav-frame {
+  position: absolute;
+  inset: 12px;
+  z-index: 0;
+  border: 1px solid var(--xmas-cream-25);
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+body.tenant-theme .tn-fav-frame::before,
+body.tenant-theme .tn-fav-frame::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: var(--xmas-red);
+  border-style: solid;
+}
+
+body.tenant-theme .tn-fav-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 1rem;
+}
+
+body.tenant-theme .tn-fav-frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 1rem;
+}
+
+body.tenant-theme .tn-fav-head {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 1.1rem;
+}
+
+body.tenant-theme .tn-fav-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--xmas-red);
+  border: 1.5px solid var(--xmas-cream);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--xmas-cream);
+  margin-bottom: 0.45rem;
+}
+
+body.tenant-theme .tn-fav-eyebrow i {
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-fav-title {
+  margin: 0.15rem 0 0.15rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-fav-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--xmas-cream-78);
+}
+
+body.tenant-theme .tn-main a.tn-fav-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  color: var(--xmas-cream) !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline !important;
+}
+
+body.tenant-theme .tn-main a.tn-fav-all:hover {
+  color: var(--xmas-red) !important;
+}
+
+body.tenant-theme .tn-fav-gallery .carousel-inner {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1.5px solid var(--xmas-cream-25);
+}
+
+body.tenant-theme .tn-fav-gallery .carousel-item {
+  position: relative;
+}
+
+body.tenant-theme .tn-fav-img {
+  display: block;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+body.tenant-theme .tn-main a.tn-fav-slide-link,
+body.tenant-theme .tn-main a.tn-fav-slide-link:hover {
+  text-decoration: none !important;
+}
+
+body.tenant-theme .tn-fav-slide-link:hover .tn-fav-img {
+  transform: scale(1.02);
+}
+
+body.tenant-theme .tn-fav-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 0.32rem 0.75rem;
+  border: 1.5px solid var(--xmas-cream);
+  border-radius: 999px;
+  background-color: var(--xmas-red);
+  color: var(--xmas-cream);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.tenant-theme .tn-fav-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 3rem 1.35rem 1.45rem;
+  background: linear-gradient(to top, rgba(0, 40, 0, 0.94) 0%, rgba(0, 40, 0, 0.58) 50%, rgba(0, 40, 0, 0) 100%);
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-fav-caption h4 {
+  margin: 0 0 0.2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-fav-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  font-size: 0.84rem;
+  color: var(--xmas-cream-80);
+}
+
+body.tenant-theme .tn-fav-meta i {
+  color: var(--xmas-red);
+}
+
+body.tenant-theme .tn-fav-per {
+  font-size: 0.74rem;
+  opacity: 0.75;
+}
+
+body.tenant-theme .tn-fav-nav {
+  z-index: 3;
+  width: 64px;
+  opacity: 1;
+}
+
+body.tenant-theme .tn-fav-nav-btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--xmas-cream);
+  border-radius: 50%;
+  background-color: var(--xmas-red);
+  color: var(--xmas-cream);
+  font-size: 1rem;
+  transition: 0.2s;
+}
+
+body.tenant-theme .tn-fav-nav:hover .tn-fav-nav-btn {
+  background-color: var(--xmas-cream);
+  border-color: var(--xmas-cream);
+  color: var(--xmas-green);
+  transform: scale(1.06);
+}
+
+body.tenant-theme .tn-fav-dots {
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+body.tenant-theme .tn-fav-dots [data-bs-target] {
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--xmas-cream-45);
+  opacity: 1;
+  text-indent: 0;
+  transition: width 0.2s, background 0.2s;
+}
+
+body.tenant-theme .tn-fav-dots .active {
+  width: 24px;
+  background: var(--xmas-red);
+  border: 1px solid var(--xmas-cream);
+}
+
+body.tenant-theme .tn-fav-gallery-empty {
+  padding-bottom: 2rem;
+}
+
+body.tenant-theme .tn-fav-empty {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 220px;
+  text-align: center;
+  color: var(--xmas-cream-80);
+}
+
+body.tenant-theme .tn-fav-empty > i {
+  font-size: 2rem;
+  color: var(--xmas-red);
+}
+
+body.tenant-theme .tn-fav-empty p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 575.98px) {
+  body.tenant-theme .tn-fav-gallery { padding: 1.2rem 1.2rem 1.5rem; }
+  body.tenant-theme .tn-fav-img { height: 260px; }
+  body.tenant-theme .tn-fav-caption { padding: 2.4rem 1rem 1.1rem; }
+  body.tenant-theme .tn-fav-caption h4 { font-size: 1.05rem; }
+  body.tenant-theme .tn-fav-nav { width: 46px; }
+  body.tenant-theme .tn-fav-nav-btn { width: 34px; height: 34px; }
+}
+
+/* ---------- Timeline Alur Booking ---------- */
+body.tenant-theme .tn-step {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.6rem;
+}
+
+body.tenant-theme .tn-step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--xmas-cream-45);
+  background-color: var(--xmas-surface);
+  color: var(--xmas-cream-78);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+body.tenant-theme .tn-step.done .tn-step-dot {
+  background-color: var(--xmas-cream);
+  border-color: var(--xmas-cream);
+  color: var(--xmas-green);
+}
+
+body.tenant-theme .tn-step.now .tn-step-dot {
+  background-color: var(--xmas-red);
+  border-color: var(--xmas-cream);
+  color: var(--xmas-cream);
+  box-shadow: 0 0 0 0.2rem rgba(255, 0, 0, 0.30);
+}
+
+/* ---------- Chat ---------- */
+body.tenant-theme .chat-box {
+  height: 440px;
+  overflow-y: auto;
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, 0.22);
+  border-radius: 0;
+}
+
+body.tenant-theme .chat-bubble {
+  max-width: 75%;
+  margin-bottom: 0.6rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 1.1rem;
+  font-size: 0.88rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+body.tenant-theme .chat-me {
+  margin-left: auto;
+  background-color: var(--xmas-red);
+  color: var(--xmas-cream);
+  border: 1.5px solid var(--xmas-cream);
+  border-bottom-right-radius: 0.3rem;
+}
+
+body.tenant-theme .chat-me .text-white-50 {
+  color: var(--xmas-cream-80) !important;
+}
+
+body.tenant-theme .chat-other {
+  background-color: var(--xmas-cream);
+  color: var(--xmas-green);
+  border: 1.5px solid var(--xmas-cream);
+  border-bottom-left-radius: 0.3rem;
+}
+
+body.tenant-theme .chat-other .text-muted {
+  color: rgba(0, 64, 0, 0.70) !important;
+}
+
+body.tenant-theme .list-group-item {
+  background-color: transparent;
+  color: var(--xmas-cream);
+  border-color: rgba(245, 245, 220, 0.18);
+}
+
+body.tenant-theme .list-group-item-action:hover {
+  background-color: rgba(245, 245, 220, 0.10);
+  color: var(--xmas-cream);
+}
+
+body.tenant-theme .list-group-item.active {
+  background-color: var(--xmas-cream) !important;
+  border-color: var(--xmas-cream) !important;
+  color: var(--xmas-green) !important;
+}
+
+body.tenant-theme .list-group-item.active small,
+body.tenant-theme .list-group-item.active b {
+  color: var(--xmas-green) !important;
+}
+
+/* ---------- Foto profil & tombol unggah ---------- */
+body.tenant-theme .tn-avatar-lg {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--xmas-cream);
+  border: 3px solid var(--xmas-cream);
+  box-shadow: 0 0 0 3px var(--xmas-red), 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+body.tenant-theme .tn-photo-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.05rem;
+  border: 1.5px solid var(--xmas-cream-45);
+  border-radius: 999px;
+  background-color: var(--xmas-surface);
+  color: var(--xmas-cream);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.2s;
+}
+
+body.tenant-theme .tn-photo-edit:hover {
+  background-color: var(--xmas-cream);
+  color: var(--xmas-green);
+  border-color: var(--xmas-cream);
+}
+
+body.tenant-theme .tn-photo-edit:focus-within {
+  outline: 2px solid var(--xmas-red);
+  outline-offset: 2px;
+}
+
+body.tenant-theme .tn-photo-edit i {
+  font-size: 0.95rem;
+}
+
+body.tenant-theme .tn-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body.tenant-theme .tn-photo-hint {
+  font-size: 0.75rem;
+  color: var(--xmas-cream-78);
+  margin-top: 0.4rem;
+}

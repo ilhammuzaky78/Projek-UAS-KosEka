@@ -1,0 +1,38 @@
+:root { --brand: #4b5fd6; --brand2: #7a4fd6; }
+body.dashboard { background: #f4f6fb; }
+.topbar { background: linear-gradient(90deg, #4b5fd6, #7a4fd6); }
+.nav-avatar img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #fff; }
+
+.sidebar { min-height: calc(100vh - 56px); background: #fff; box-shadow: 2px 0 8px rgba(0,0,0,.04); }
+@media (min-width: 992px) { .sidebar { position: sticky; top: 56px; width: 240px; } }
+.sidebar-sticky { position: sticky; top: 0; }
+.sidebar .nav-link { color: #444; border-radius: .5rem; font-weight: 500; }
+.sidebar .nav-link:hover { background: #eef0fd; color: var(--brand); }
+.sidebar .nav-link.active { background: linear-gradient(90deg,#4b5fd6,#7a4fd6); color: #fff; }
+.main-content { min-height: calc(100vh - 56px); }
+
+.stat-card { border: 0; border-radius: 1rem; color: #fff; }
+.stat-card .icon { font-size: 2rem; opacity: .85; }
+.bg-grad-1 { background: linear-gradient(135deg,#4b5fd6,#7a4fd6); }
+.bg-grad-2 { background: linear-gradient(135deg,#11998e,#38ef7d); }
+.bg-grad-3 { background: linear-gradient(135deg,#f7971e,#ffd200); color:#5a4600!important; }
+.bg-grad-4 { background: linear-gradient(135deg,#e53935,#ff7043); }
+.bg-grad-5 { background: linear-gradient(135deg,#232526,#414345); }
+
+.hero { background: linear-gradient(120deg,#4b5fd6cc,#7a4fd6cc), url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1600') center/cover; border-radius: 1.5rem; color: #fff; }
+.hero h1 { font-weight: 700; }
+.kos-card { border: 0; border-radius: 1rem; overflow: hidden; transition: .2s; }
+.kos-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.12); }
+.kos-card .photo { height: 180px; object-fit: cover; width: 100%; background: #e9ecf5; }
+.price-tag { color: var(--brand); font-weight: 700; }
+.filter-sticky { position: sticky; top: 80px; }
+.table-hover-c { cursor: pointer; }
+.chat-box { height: 430px; overflow-y: auto; background: #f8f9fc; border-radius: .75rem; }
+.chat-bubble { max-width: 75%; padding: .5rem .9rem; border-radius: 1rem; margin-bottom: .5rem; }
+.chat-me { background: linear-gradient(90deg,#4b5fd6,#7a4fd6); color: #fff; margin-left: auto; border-bottom-right-radius: .25rem; }
+.chat-other { background: #fff; border: 1px solid #e5e7f0; border-bottom-left-radius: .25rem; }
+.room-card img { height: 130px; object-fit: cover; width: 100%; }
+.detail-photo { height: 320px; object-fit: cover; width: 100%; border-radius: 1rem; background:#e9ecf5; }
+.rating-stars { color: #f5b301; }
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(120deg,#4b5fd6,#7a4fd6); }
+.login-card { max-width: 420px; width: 100%; border: 0; border-radius: 1.25rem; }

@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Admin Christmas Theme — Warm Red, Soft Office Green & Light Beige
+   Strictly scoped to admin/* pages via page_start() $extraCss
+   ========================================================================== */
+
+:root {
+  --xmas-red: #b8322e;
+  --xmas-red-hover: #992724;
+  --xmas-red-soft: #fceded;
+
+  --xmas-green: #235d43;
+  --xmas-green-hover: #1a4733;
+  --xmas-green-soft: #ebf3ef;
+
+  --xmas-beige: #f8f4ee;
+  --xmas-beige-2: #f1ebe0;
+  --xmas-border: #e9e2d6;
+  --xmas-ink: #2b302d;
+  --xmas-muted: #706b63;
+
+  --brand: var(--xmas-green);
+  --brand2: var(--xmas-red);
+}
+
+/* Natural System Sans-Serif & Light Warm Beige Canvas */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--xmas-beige);
+  color: var(--xmas-ink);
+}
+
+.main-content h4,
+.main-content h5,
+.main-content h6 {
+  color: var(--xmas-ink);
+}
+
+.main-content .text-muted {
+  color: var(--xmas-muted) !important;
+}
+
+/* Top Navigation Bar — Calm Office Green with Subtle Red Edge */
+.topbar {
+  background: var(--xmas-green) !important;
+  border-bottom: 2px solid var(--xmas-red);
+  box-shadow: 0 1px 4px rgba(35, 93, 67, 0.14) !important;
+}
+
+.topbar .navbar-brand {
+  color: #fff !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Replace Bootstrap house icon with real house logo PNG (admin pages only) */
+.topbar .navbar-brand i.bi-house-heart-fill {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin-right: 0 !important;
+  background: url("../assets/admin/logo-kos.png") center/contain no-repeat;
+  font-size: 0;
+  vertical-align: middle;
+}
+
+.topbar .navbar-brand i.bi-house-heart-fill::before {
+  content: none !important;
+}
+
+.topbar .nav-avatar img {
+  border: 2px solid rgba(255, 255, 255, 0.75);
+}
+
+.topbar .btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.topbar .btn-outline-light:hover {
+  background: var(--xmas-red);
+  border-color: var(--xmas-red);
+  color: #fff;
+}
+
+/* Clean White Sidebar on Warm Beige Page */
+.sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid var(--xmas-border);
+  box-shadow: none !important;
+}
+
+.sidebar .nav-link {
+  color: #4b524e;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.91rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar .nav-link i {
+  color: var(--xmas-green);
+  opacity: 0.8;
+}
+
+.sidebar .nav-link:hover {
+  background: var(--xmas-beige) !important;
+  color: var(--xmas-green) !important;
+}
+
+.sidebar .nav-link.active {
+  background: var(--xmas-red-soft) !important;
+  color: var(--xmas-red) !important;
+  font-weight: 600;
+}
+
+.sidebar .nav-link.active i {
+  color: var(--xmas-red) !important;
+  opacity: 1;
+}
+
+.sidebar .nav-link.text-warning {
+  color: var(--xmas-red) !important;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--xmas-border);
+  border-radius: 0;
+}
+
+.sidebar .nav-link.text-warning i {
+  color: var(--xmas-red) !important;
+}
+
+.sidebar .nav-link.text-warning:hover {
+  background: var(--xmas-red-soft) !important;
+  color: var(--xmas-red-hover) !important;
+  border-radius: 0.5rem;
+}
+
+/* Clean White Cards with Soft Warm Border */
+.card {
+  background-color: #ffffff;
+  border: 1px solid var(--xmas-border) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 2px 8px rgba(43, 48, 45, 0.04) !important;
+}
+
+.card-img-top {
+  border-top-left-radius: calc(0.75rem - 1px);
+  border-top-right-radius: calc(0.75rem - 1px);
+}
+
+/* Soft KPI Cards (Dashboard) */
+.xmas-kpi {
+  background: #ffffff;
+  border: 1px solid var(--xmas-border);
+  border-radius: 0.75rem;
+  padding: 1.15rem 1.25rem;
+  height: 100%;
+  box-shadow: 0 2px 8px rgba(43, 48, 45, 0.04);
+}
+
+.xmas-kpi.accent-beige {
+  background: #fcfaf6;
+}
+
+.xmas-kpi-label {
+  font-size: 0.82rem;
+  color: var(--xmas-muted);
+  font-weight: 500;
+}
+
+.xmas-kpi-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--xmas-ink);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.xmas-kpi-photo {
+  width: 44px;
+  height: 44px;
+  padding: 6px;
+  border-radius: 0.6rem;
+  object-fit: contain;
+  background: var(--xmas-beige);
+  border: 1px solid var(--xmas-border);
+  flex-shrink: 0;
+}
+
+/* Real Photography Feature Card (Dashboard) */
+.xmas-photo-card {
+  position: relative;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--xmas-border);
+  min-height: 220px;
+  background: url("img/banner-xmas.jpg") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fff;
+}
+
+.xmas-photo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 34, 29, 0.12) 0%, rgba(24, 34, 29, 0.84) 100%);
+}
+
+.xmas-photo-card-body {
+  position: relative;
+  z-index: 1;
+  padding: 1.25rem 1.35rem;
+}
+
+.xmas-photo-card-body .label {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 500;
+}
+
+.xmas-photo-card-body .amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+}
+
+/* Compact Room Status Card with Natural Pine Photo */
+.xmas-room-strip {
+  display: flex;
+  overflow: hidden;
+}
+
+.xmas-room-thumb {
+  width: 96px;
+  flex-shrink: 0;
+  background: url("img/pine-decor.jpg") center/cover no-repeat;
+  border-right: 1px solid var(--xmas-border);
+}
+
+/* Profile Cover */
+.xmas-profile-cover {
+  height: 120px;
+  background:
+    linear-gradient(180deg, rgba(35, 93, 67, 0.06), rgba(35, 93, 67, 0.2)),
+    url("img/pine-decor.jpg") center/cover no-repeat;
+  border-top-left-radius: calc(0.75rem - 1px);
+  border-top-right-radius: calc(0.75rem - 1px);
+  border-bottom: 1px solid var(--xmas-border);
+}
+
+.xmas-profile-avatar {
+  margin-top: -52px;
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(43, 48, 45, 0.12);
+  background: #ffffff;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: var(--xmas-green) !important;
+  border-color: var(--xmas-green) !important;
+  color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--xmas-green-hover) !important;
+  border-color: var(--xmas-green-hover) !important;
+}
+
+.btn-outline-primary {
+  color: var(--xmas-green) !important;
+  border-color: var(--xmas-green) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--xmas-green) !important;
+  color: #fff !important;
+}
+
+.btn-danger {
+  background-color: var(--xmas-red) !important;
+  border-color: var(--xmas-red) !important;
+}
+
+.btn-danger:hover {
+  background-color: var(--xmas-red-hover) !important;
+  border-color: var(--xmas-red-hover) !important;
+}
+
+.btn-outline-danger {
+  color: var(--xmas-red) !important;
+  border-color: var(--xmas-red) !important;
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--xmas-red) !important;
+  color: #fff !important;
+}
+
+.btn-success {
+  background-color: #2d7453 !important;
+  border-color: #2d7453 !important;
+}
+
+.btn-success:hover {
+  background-color: var(--xmas-green) !important;
+  border-color: var(--xmas-green) !important;
+}
+
+.btn-warning {
+  background-color: #e2cda8 !important;
+  border-color: #d4bc92 !important;
+  color: var(--xmas-ink) !important;
+}
+
+.btn-warning:hover {
+  background-color: #d4bc92 !important;
+  color: var(--xmas-ink) !important;
+}
+
+.btn-outline-secondary {
+  color: var(--xmas-ink) !important;
+  border-color: var(--xmas-border) !important;
+  background: var(--xmas-beige);
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--xmas-green) !important;
+  border-color: var(--xmas-green) !important;
+  color: #fff !important;
+}
+
+.btn-link {
+  color: var(--xmas-green) !important;
+  font-weight: 500;
+}
+
+.btn-link:hover {
+  color: var(--xmas-red) !important;
+}
+
+/* Nav Pills (Verifikasi Kos) */
+.nav-pills .nav-link {
+  background-color: #ffffff;
+  color: var(--xmas-muted);
+  border: 1px solid var(--xmas-border);
+  border-radius: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  margin-right: 0.4rem;
+  font-size: 0.89rem;
+  font-weight: 500;
+}
+
+.nav-pills .nav-link:hover {
+  background-color: var(--xmas-beige-2);
+  color: var(--xmas-ink);
+}
+
+.nav-pills .nav-link.active {
+  background: var(--xmas-red) !important;
+  border-color: var(--xmas-red);
+  color: #fff !important;
+}
+
+/* Tables */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: #faf7f2;
+  --bs-table-hover-bg: #f5f0e8;
+  border-color: var(--xmas-border);
+  color: var(--xmas-ink);
+  font-size: 0.92rem;
+}
+
+.table thead th,
+.table .table-light th {
+  background-color: var(--xmas-beige) !important;
+  color: var(--xmas-muted) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--xmas-border);
+}
+
+/* Forms */
+.form-control,
+.form-select {
+  background-color: #fff;
+  border-color: var(--xmas-border);
+  border-radius: 0.5rem;
+  color: var(--xmas-ink);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--xmas-green);
+  box-shadow: 0 0 0 0.18rem rgba(35, 93, 67, 0.14);
+}
+
+.form-check-input:checked {
+  background-color: var(--xmas-green);
+  border-color: var(--xmas-green);
+}
+
+/* Badges & Alerts */
+.badge.bg-primary {
+  background-color: var(--xmas-green) !important;
+}
+
+.badge.bg-danger {
+  background-color: var(--xmas-red) !important;
+}
+
+.badge.bg-success {
+  background-color: #2d7453 !important;
+}
+
+.alert-info {
+  background-color: var(--xmas-beige-2);
+  border-color: var(--xmas-border);
+  color: var(--xmas-ink);
+}
+
+.alert-success {
+  background-color: var(--xmas-green-soft);
+  border-color: #c8dfd3;
+  color: var(--xmas-green-hover);
+}
+
+.alert-danger {
+  background-color: var(--xmas-red-soft);
+  border-color: #ecc6c5;
+  color: var(--xmas-red-hover);
+}
+
+/* Links */
+.main-content a:not(.btn):not(.nav-link) {
+  color: var(--xmas-green);
+}
+
+.main-content a:not(.btn):not(.nav-link):hover {
+  color: var(--xmas-red);
+}

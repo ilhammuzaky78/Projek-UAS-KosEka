@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowchart Sistem — Website Kos</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #f4f6fb; margin: 0; padding: 2rem; }
+  h1 { text-align: center; color: #4b5fd6; }
+  h2 { color: #333; border-left: 5px solid #4b5fd6; padding-left: .6rem; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.06); padding: 1.5rem; margin-bottom: 2rem; }
+  .mermaid { text-align: center; }
+</style>
+</head>
+<body>
+<h1>Flowchart Sistem — Website Pencarian dan Penyewaan Kos</h1>
+<p style="text-align:center;color:#777">Proyek UAS Pemrograman Berbasis Platform</p>
+
+<div class="card"><h2>1. Umum Sistem</h2>
+<pre class="mermaid">
+flowchart TD
+    A[Pengunjung Buka Website] --> B{Sudah Login?}
+    B -- Ya --> C{Role?}
+    B -- Tidak --> D[Jelajahi Public: Homepage, Pencarian, Detail Kos]
+    D --> E{Ingin Akses Fitur?}
+    E -- Ya --> F[Login / Register]
+    F --> C
+    C -- Admin --> G[Dashboard Admin: Verifikasi, Kelola User, Transaksi, Pengaduan, Review]
+    C -- Pemilik --> H[Dashboard Pemilik: Kelola Kos, Kamar, Booking, Tagihan, Chat]
+    C -- Penyewa --> I[Dashboard Penyewa: Favorit, Booking, Bayar, Review, Chat]
+</pre></div>
+
+<div class="card"><h2>2. Pendaftaran &amp; Verifikasi Kos (Pemilik → Admin)</h2>
+<pre class="mermaid">
+flowchart TD
+    A[Pemilik Login] --> B[Tambah Data Kos: foto, alamat, fasilitas]
+    B --> C{Data Lengkap?}
+    C -- Tidak --> B
+    C -- Ya --> D[Simpan, Status PENDING]
+    D --> E[Admin Memeriksa Halaman Verifikasi]
+    E --> F{Sesuai Ketentuan?}
+    F -- Ya --> G[Setujui: Status APPROVED, tampil di pencarian]
+    F -- Tidak --> H[Tolak + Catatan: Status REJECTED]
+    H --> I[Pemilik Memperbaiki Data]
+    I --> D
+    G --> J[Kamar Didaftarkan oleh Pemilik]
+</pre></div>
+
+<div class="card"><h2>3. Booking &amp; Pembayaran (Penyewa → Pemilik)</h2>
+<pre class="mermaid">
+flowchart TD
+    A[Penyewa Mencari Kos: Search + Filter] --> B[Detail Kos]
+    B --> C{Tambah Favorit?}
+    C -- Ya --> C2[Simpan Favorit]
+    C -- Tidak --> D
+    B --> D[Pilih Kamar Tersedia]
+    D --> E[Isi Tanggal Check-in dan Durasi Sewa]
+    E --> F[Lihat Rincian Biaya]
+    F --> G[Kirim Pengajuan Booking: PENDING]
+    G --> H{Pemilik Keputusan}
+    H -- Tolak --> I[Status REJECTED, Selesai]
+    H -- Terima --> J[Status APPROVED, Tagihan Otomatis Dibuat]
+    J --> K[Penyewa Transfer dan Unggah Bukti Pembayaran]
+    K --> L[Status Tagihan PENDING]
+    L --> M{Bukti Valid?}
+    M -- Tidak --> N[Status FAILED, Unggah Ulang]
+    N --> K
+    M -- Ya --> O[Status PAID, Booking AKTIF, Kamar Terisi]
+    O --> P[Penyewa Memberi Review dan Rating]
+</pre></div>
+
+<div class="card"><h2>4. Pengaduan (Admin)</h2>
+<pre class="mermaid">
+flowchart TD
+    A[Pengguna Menemukan Masalah] --> B[Isi Form Pengaduan: kos/user/review]
+    B --> C[Status NEW]
+    C --> D[Admin Membuka Manajemen Pengaduan]
+    D --> E{Tindak Lanjut}
+    E -- Diproses --> F[Status PROCESSING]
+    F --> G{Selesai?}
+    G -- Ya --> H[Status RESOLVED + Catatan Admin]
+    G -- Tidak Valid --> I[Status REJECTED]
+</pre></div>
+
+<div class="card"><h2>5. Autentikasi</h2>
+<pre class="mermaid">
+flowchart TD
+    A[Form Login] --> B[Cek Email/Username]
+    B --> C{Password Cocok?}
+    C -- Tidak --> A
+    C -- Ya --> D{Status Akun Aktif?}
+    D -- Blokir --> E[Pesan Diblokir]
+    D -- Aktif --> F{Role?}
+    F -- admin --> G[Redirect ke /admin]
+    F -- owner --> H[Redirect ke /owner]
+    F -- tenant --> I[Redirect ke /tenant]
+</pre></div>
+
+<div class="card"><h2>6. ERD Ringkas (Relasi Database)</h2>
+<pre class="mermaid">
+erDiagram
+    users ||--o{ kos : memiliki
+    users ||--o{ bookings : mengajukan
+    users ||--o{ favorites : menyimpan
+    users ||--o{ reviews : menulis
+    users ||--o{ reports : melaporkan
+    kos ||--o{ rooms : memiliki
+    kos ||--o{ kos_photos : berisi
+    kos }o--o{ facilities : kos_facilities
+    kos }o--|| categories : termasuk
+    bookings ||--o{ payments : ditagih
+    bookings }o--|| rooms : memesan
+    conversations ||--o{ messages : berisi
+    users ||--o{ conversations : terlibat
+</pre></div>
+
+<script>mermaid.initialize({ startOnLoad: true, theme: 'default' });</script>
+</body>
+</html>

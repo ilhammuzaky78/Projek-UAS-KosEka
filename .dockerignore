@@ -1,0 +1,7 @@
+.vscode/
+.git/
+database/
+docs/
+tools/
+README.md
+TENANT_CHECKLIST.md
