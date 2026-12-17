@@ -9,7 +9,7 @@ $featured = $pdo->query(kos_query_base() . ' GROUP BY k.id ORDER BY avg_rating D
 $cities = $pdo->query("SELECT DISTINCT city FROM kos WHERE status='approved' ORDER BY city")->fetchAll(PDO::FETCH_COLUMN);
 $cats = $pdo->query('SELECT * FROM categories ORDER BY id')->fetchAll();
 
-$bannerImg = $banner['image'] ?: 'https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1400&q=60';
+$bannerImg = ($banner && !empty($banner['image'])) ? $banner['image'] : 'https://images.unsplash.com/photo-1554995207-c18c203602cb?w=1400&q=60';
 public_header('Beranda');
 ?>
 <style>

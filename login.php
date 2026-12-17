@@ -282,10 +282,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <p class="text-center mt-3 mb-0 small xmas-login-links">
         Belum punya akun? <a href="<?= BASE_URL ?>register.php">Daftar di sini</a> · <a href="<?= BASE_URL ?>index.php">Beranda</a>
       </p>
-      <hr style="border-color:rgba(245,245,220,0.25);margin:1.25rem 0 0.9rem;">
-      <p class="text-center mb-0 xmas-demo-text">
-        Demo: admin@koseka.id (admin123) · budi@koseka.id (owner123) · sari@koseka.id (tenant123)
-      </p>
     </div>
   </div>
 </div>

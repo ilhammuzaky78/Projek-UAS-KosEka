@@ -30,7 +30,7 @@ page_start('Pengaduan', '../report.php');
 ?>
 <div class="row g-3">
   <div class="col-lg-5">
-    <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+    <div class="card <?= $u['role'] === 'tenant' ? 'tn-card' : 'border-0 shadow-sm' ?> mb-3"><div class="card-body">
       <h6 class="fw-bold mb-3"><i class="bi bi-megaphone"></i> Kirim Laporan / Pengaduan</h6>
       <form method="post">
         <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
@@ -57,7 +57,7 @@ page_start('Pengaduan', '../report.php');
   <div class="col-lg-7">
     <h6 class="fw-bold mb-3">Laporan Saya</h6>
     <?php foreach ($myReports as $r): ?>
-    <div class="card border-0 shadow-sm mb-2"><div class="card-body">
+    <div class="card <?= $u['role'] === 'tenant' ? 'tn-card' : 'border-0 shadow-sm' ?> mb-2"><div class="card-body">
       <div class="d-flex justify-content-between">
         <b>#<?= $r['id'] ?> · <?= e(ucfirst($r['target_type'])) ?> (ID <?= $r['target_id'] ?>)</b>
         <?= badge($r['status']) ?>
